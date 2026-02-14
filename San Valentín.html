@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milagros 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff4f8b;
+  --red:#ff2d55;
+  --glass:rgba(255,255,255,0.18);
+  --blur:blur(22px);
+  --shadow:0 40px 90px rgba(0,0,0,0.35);
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+  background:radial-gradient(circle at top,#2b0a3d,#0d0221,#05000f);
+}
+
+/* GALAXY */
+#galaxy{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(255,79,139,.25),transparent 40%),
+    radial-gradient(circle at 80% 60%,rgba(255,45,85,.25),transparent 45%),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.08),transparent 60%);
+  animation:galaxyMove 25s infinite linear;
+}
+@keyframes galaxyMove{
+  from{transform:scale(1)}
+  to{transform:scale(1.2) rotate(360deg)}
+}
+
+/* STARFIELD */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:1;
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:introFade 3.5s forwards;
+}
+#intro h1{
+  font-family:'Poppins',sans-serif;
+  color:white;
+  font-size:3rem;
+  animation:zoom 3.5s;
+}
+@keyframes zoom{
+  0%{transform:scale(.2);opacity:0}
+  40%{opacity:1}
+  100%{transform:scale(1)}
+}
+@keyframes introFade{
+  0%,75%{opacity:1}
+  100%{opacity:0;pointer-events:none}
+}
+
+/* APP */
+.app{
+  position:relative;
+  z-index:5;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+/* GLASS CARD */
+.core-card{
+  max-width:520px;
+  width:100%;
+  background:var(--glass);
+  backdrop-filter:var(--blur);
+  border-radius:40px;
+  padding:45px 30px 55px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,0.25);
+  text-align:center;
+}
+
+/* HEADER */
+.core-card h1{
+  font-family:'Poppins',sans-serif;
+  font-size:2.4rem;
+  color:#ff6fa2;
+}
+.core-card p{
+  margin-top:8px;
+  color:#bbb;
+}
+
+/* ENERGY HEART */
+.energy{
+  margin:35px 0 30px;
+  font-size:120px;
+  animation:energyPulse 1.3s infinite;
+  filter:drop-shadow(0 0 35px rgba(255,79,139,.8));
+}
+@keyframes energyPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:22px;
+}
+.btn{
+  border:none;
+  border-radius:999px;
+  padding:18px 42px;
+  font-size:1.1rem;
+  font-weight:800;
+  cursor:pointer;
+  transition:.25s ease;
+}
+.btn-yes{
+  background:linear-gradient(135deg,#ff4f8b,#ff2d55);
+  color:white;
+  box-shadow:0 0 40px rgba(255,79,139,.6);
+}
+.btn-no{
+  background:rgba(255,255,255,.85);
+  color:#333;
+  border:2px solid rgba(255,255,255,.3);
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:45px;
+  left:50%;
+  transform:translateX(-50%);
+  background:black;
+  color:white;
+  padding:14px 28px;
+  border-radius:30px;
+  opacity:0;
+  transition:.3s;
+  z-index:50;
+}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+}
+.modal{
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(15px);
+  border-radius:40px;
+  max-width:580px;
+  width:90%;
+  max-height:85vh;
+  overflow:auto;
+  padding:35px;
+  animation:pop .4s ease;
+}
+@keyframes pop{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.modal h2{
+  text-align:center;
+  font-family:'Poppins',sans-serif;
+  color:#ff2d55;
+  font-size:2.1rem;
+}
+.letter{
+  margin:25px 0 30px;
+  white-space:pre-line;
+  line-height:1.75;
+  font-size:.95rem;
+  min-height:200px;
+}
+.cursor{
+  display:inline-block;
+  width:8px;
+  background:#ff2d55;
+  margin-left:4px;
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,50%,100%{opacity:1}
+  25%,75%{opacity:0}
+}
+
+/* ACCEPT */
+.accept{
+  display:flex;
+  justify-content:center;
+}
+.accept button{
+  background:linear-gradient(135deg,#ff4f8b,#ff2d55);
+  color:white;
+  border:none;
+  border-radius:999px;
+  padding:18px 60px;
+  font-size:1.15rem;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 0 40px rgba(255,79,139,.6);
+  transition:.25s;
+}
+.accept button:hover{transform:scale(1.12)}
+
+/* CONFETTI */
+.confetti span{
+  position:fixed;
+  top:-10px;
+  font-size:24px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(900deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro"><h1>💘</h1></div>
+<div id="galaxy"></div>
+<canvas id="stars"></canvas>
+
+<div class="app">
+  <div class="core-card">
+    <h1>¿Serías mi San Valentín? 💘</h1>
+    <p>hecho por augusto</p>
+
+    <div class="energy">❤️</div>
+
+    <div class="buttons">
+      <button class="btn btn-yes" id="yesBtn">SI</button>
+      <button class="btn btn-no" id="noBtn">NO</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">En serio??? 🥺🥺</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h2>💌</h2>
+    <div class="letter" id="animatedText"></div>
+    <div class="accept">
+      <button id="accept">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* STARFIELD */
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();window.onresize=resize;
+
+let stars=[];
+for(let i=0;i<220;i++){
+  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+0.5,dy:Math.random()*0.4+0.2});
+}
+function animateStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,255,255,0.4)";
+    ctx.fill();
+    s.y+=s.dy;
+    if(s.y>canvas.height){s.y=0;s.x=Math.random()*canvas.width;}
+  });
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+/* BUTTON LOGIC */
+let noScale=1, yesScale=1;
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const toast=document.getElementById("toast");
+
+noBtn.onclick=()=>{
+  if(noScale>0.3){
+    noScale-=0.1;
+    yesScale+=0.1;
+    noBtn.style.transform=`scale(${noScale})`;
+    yesBtn.style.transform=`scale(${yesScale})`;
+  }
+  toast.style.opacity=1;
+  setTimeout(()=>toast.style.opacity=0,1200);
+};
+
+/* TEXT CONTENT */
+const message=`Hoy 14 de febrero es un día lleno de amor y amistad, y cada día que te conozco reafirmo que eres alguien especial para mí. Siempre he sido cariñoso con las personas que quiero, y tú eres una de ellas, Milagros.
+
+Aunque este año no se pudo pasar San Valentín juntos como me hubiera gustado, quién sabe… tal vez el próximo sí. Con lo poco que te conozco, sé que eres una chica atenta, risueña y que sabe lo que quiere, y eso me gusta muchísimo de ti.
+
+No quiero ser cursi ni aburrirte, solo quería decirte esto porque me nace de corazón. Gracias por aparecer en mi vida, y pase lo que pase, sé que el tiempo nos dará la razón.
+
+Yo estaré para ti, en las buenas y en las malas, ya que siempre tendrás mi apoyo incondicional. Tú vales la pena, y mucho. En fin, que hoy la pases súper lindo; tal vez salgas con tus amigos o con tu familia a pasear, pero solo quiero que disfrutes. Ya habrá un día en el que tú y yo salgamos juntos.
+
+Te quiero mucho, mi princesa. 💗`;
+
+/* MODAL + TEXT ANIMATION */
+const modal=document.getElementById("modal");
+const animatedText=document.getElementById("animatedText");
+
+yesBtn.onclick=()=>{
+  modal.style.display="flex";
+  animatedText.innerHTML="";
+  typeWriter(message,0);
+  confetti();
+};
+
+document.getElementById("accept").onclick=()=>{
+  modal.style.display="none";
+};
+
+/* TYPEWRITER */
+function typeWriter(text,i){
+  if(i<text.length){
+    animatedText.innerHTML=text.slice(0,i+1)+'<span class="cursor"></span>';
+    setTimeout(()=>typeWriter(text,i+1),18);
+  }else{
+    animatedText.innerHTML=text;
+  }
+}
+
+/* CONFETTI */
+function confetti(){
+  const e=["❤️","💗","💘","🌹","🥰","💕"];
+  for(let i=0;i<100;i++){
+    const s=document.createElement("span");
+    s.innerText=e[Math.floor(Math.random()*e.length)];
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(2+Math.random()*2.5)+"s";
+    s.classList.add("confetti");
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
